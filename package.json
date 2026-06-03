@@ -1,0 +1,20 @@
+{
+  "name": "gesture-particle-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "latest",
+    "three": "latest"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "vite": "latest"
+  }
+}

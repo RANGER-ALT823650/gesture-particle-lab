@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesture Particle Lab</title>
+    <meta
+      name="description"
+      content="Three.js 手势实时交互 3D 粒子系统"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="stage" aria-label="3D 粒子舞台"></canvas>
+
+      <section class="hud hud-left" aria-label="粒子控制">
+        <div class="panel-head brand-row">
+          <div class="panel-title">
+            <p class="eyebrow">Three.js Gesture System</p>
+            <h1>Gesture Particle Lab</h1>
+          </div>
+          <div class="panel-actions">
+            <button
+              class="icon-button panel-toggle"
+              id="leftPanelToggle"
+              type="button"
+              title="最小化面板"
+              aria-label="最小化粒子控制面板"
+              aria-expanded="true"
+            >
+              <span data-collapse-icon>-</span>
+            </button>
+            <button class="icon-button" id="fullscreenButton" type="button" title="全屏">
+              ⛶
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div class="status-grid" aria-label="状态">
+            <div class="metric">
+              <span>状态</span>
+              <strong id="trackingStatus">演示</strong>
+            </div>
+            <div class="metric">
+              <span>粒子</span>
+              <strong id="particleReadout">14000</strong>
+            </div>
+            <div class="metric">
+              <span>FPS</span>
+              <strong id="fpsReadout">60</strong>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <button class="primary-button" id="cameraButton" type="button">
+              启动摄像头
+            </button>
+            <label class="switch-control">
+              <input id="demoToggle" type="checkbox" checked />
+              <span>演示模式</span>
+            </label>
+          </div>
+
+          <div class="section-label">图案</div>
+          <div class="pattern-grid" id="patternGrid"></div>
+
+          <div class="section-label">色彩</div>
+          <div class="palette-row" id="paletteRow"></div>
+
+          <div class="slider-stack">
+            <label>
+              <span>密度</span>
+              <input id="densitySlider" type="range" min="6000" max="24000" step="1000" value="14000" />
+            </label>
+            <label>
+              <span>粒径</span>
+              <input id="sizeSlider" type="range" min="0.55" max="1.8" step="0.05" value="0.8" />
+            </label>
+            <label>
+              <span>光晕</span>
+              <input id="glowSlider" type="range" min="0.35" max="1.6" step="0.05" value="0.75" />
+            </label>
+            <label>
+              <span>扰动</span>
+              <input id="chaosSlider" type="range" min="0" max="1.4" step="0.05" value="0.45" />
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button class="secondary-button" id="burstButton" type="button">脉冲</button>
+            <button class="secondary-button" id="randomizeButton" type="button">随机</button>
+            <button class="secondary-button" id="captureButton" type="button">截图</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hud hud-right" aria-label="手势反馈">
+        <div class="panel-head debug-head">
+          <div class="panel-title">
+            <span>调试</span>
+            <strong>手势反馈</strong>
+          </div>
+          <button
+            class="icon-button panel-toggle"
+            id="rightPanelToggle"
+            type="button"
+            title="最小化面板"
+            aria-label="最小化手势反馈面板"
+            aria-expanded="true"
+          >
+            <span data-collapse-icon>-</span>
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="camera-frame">
+            <video id="cameraVideo" playsinline muted></video>
+            <canvas id="handOverlay"></canvas>
+            <div class="camera-placeholder" id="cameraPlaceholder">CAM</div>
+          </div>
+          <div class="gesture-bars">
+            <label>
+              <span>张合</span>
+              <meter id="openMeter" min="0" max="1" value="0.7"></meter>
+            </label>
+            <label>
+              <span>捏合</span>
+              <meter id="pinchMeter" min="0" max="1" value="0"></meter>
+            </label>
+            <label>
+              <span>动能</span>
+              <meter id="energyMeter" min="0" max="1" value="0.25"></meter>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-strip" aria-label="实时参数">
+        <span id="patternReadout">Galaxy</span>
+        <span id="paletteReadout">Aurora</span>
+        <span id="inputReadout">Pointer + Demo</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
