@@ -1,149 +1,149 @@
-# 🎆 Gesture Particle Lab
+# Gesture Particle Lab
 
-> Control a stunning 3D particle universe with just your hands — no VR headset needed, just a webcam and a browser.
+> 只用双手控制一个绚丽的 3D 粒子宇宙。不需要 VR 头显，只要摄像头和浏览器就能运行。
 
-**Gesture Particle Lab** is a real-time interactive 3D particle system that tracks your hand movements through the camera and lets you control a particle cloud with gestures. Think of it as a tiny universe in your browser that responds to your hands.
+**Gesture Particle Lab** 是一个实时交互式 3D 粒子系统。它会通过摄像头追踪手部动作，让你用手势控制粒子云。你可以把它理解成一个运行在浏览器里的小宇宙，它会随着你的手一起缩放、旋转、爆发和变色。
 
-![Demo](output/playwright/gesture-particle-desktop.png)
+![演示截图](output/playwright/gesture-particle-desktop.png)
 
 ---
 
-## 🎮 What can you do with it?
+## 你可以用它做什么？
 
-| Gesture | What happens |
+| 手势 | 效果 |
 |---|---|
-| 🖐️ **Open hand** (spread fingers) | Zoom in — particles fly toward you |
-| ✊ **Fist / Pinch** | Zoom out — particles drift away |
-| ✋ **Neutral hand** | Freeze — hold the current scale |
-| 🫳 **Flip your palm** (front to back) | Rotate the cloud around the vertical axis |
-| 🙌 **Tilt your wrist** (up/down) | Rotate the cloud around the horizontal axis |
-| 🤏 **Double pinch** (pinch twice fast) | Switch to the next color palette |
+| **张开手掌**（手指展开） | 放大，粒子向你靠近 |
+| **握拳 / 捏合** | 缩小，粒子向远处散开 |
+| **普通手势** | 冻结，保持当前缩放比例 |
+| **翻转手掌**（掌心前后翻转） | 围绕垂直轴旋转粒子云 |
+| **上下倾斜手腕** | 围绕水平轴旋转粒子云 |
+| **双次捏合**（快速捏合两次） | 切换到下一套颜色主题 |
 
-**No camera? No problem.** The app falls back to **Demo mode**, where you can use your mouse/touch to interact and the scene animates itself.
+**没有摄像头也能用。** 应用会自动退回到 **Demo 模式**，你可以用鼠标或触控来交互，场景也会自动播放动画。
 
-### Other controls
+### 其他控制方式
 
-- **Click / Tap** — Trigger a particle "burst" explosion
-- **Scroll wheel** — Zoom in/out
-- **Keyboard**: `Space` = burst, `R` = randomize scene
+- **点击 / 轻点**：触发一次粒子爆发
+- **滚轮**：放大或缩小
+- **键盘**：`Space` 触发爆发，`R` 随机切换场景
 
 ---
 
-## 🚀 Quick Start (beginner friendly)
+## 快速开始
 
-### What you need
+### 需要准备
 
-- [Node.js](https://nodejs.org) installed on your computer (version 16 or newer)
-- A modern browser (Chrome, Edge, Firefox, or Safari)
-- A webcam (optional — demo mode works without one)
+- 已安装 [Node.js](https://nodejs.org)，版本 16 或更高
+- 一个现代浏览器，例如 Chrome、Edge、Firefox 或 Safari
+- 摄像头可选，没有摄像头也可以使用 Demo 模式
 
-### Step 1: Install dependencies
+### 第 1 步：安装依赖
 
-Open a terminal in this folder and run:
+在项目文件夹中打开终端，然后运行：
 
 ```bash
 npm install
 ```
 
-This downloads the libraries the project needs (Three.js for 3D graphics and MediaPipe for hand tracking). It only needs to be done once.
+这个命令会下载项目需要的库，包括用于 3D 渲染的 Three.js，以及用于手部追踪的 MediaPipe。通常只需要执行一次。
 
-### Step 2: Start the dev server
+### 第 2 步：启动开发服务器
 
 ```bash
 npm run dev
 ```
 
-You'll see output like:
+你会看到类似这样的输出：
 
-```
+```text
 VITE v5.x.x  ready in xxx ms
 
 ➜  Local:   http://localhost:5173/
 ➜  Network: http://192.168.x.x:5173/
 ```
 
-### Step 3: Open in your browser
+### 第 3 步：在浏览器中打开
 
-Open **http://localhost:5173** in your browser. Click the **"Start Camera"** button and grant camera permission when asked. Raise your hand in front of the camera and watch the particles dance!
+打开 **http://localhost:5173**。点击 **Start Camera** 按钮，并在浏览器弹窗中允许摄像头权限。把手举到摄像头前，就可以看到粒子随着手势变化。
 
-> **Tip:** The "Network" address lets you open the page on your phone too, as long as both devices are on the same Wi-Fi.
+> 提示：开发服务器输出里的 “Network” 地址可以让手机访问这个页面，只要电脑和手机连接在同一个 Wi-Fi 下。
 
 ---
 
-## 📂 Project Structure
+## 项目结构
 
-```
+```text
 gesture-particle-lab/
-├── index.html              # Entry page
-├── package.json            # Project config & dependencies
+├── index.html              # 入口页面
+├── package.json            # 项目配置和依赖
 ├── src/
-│   ├── main.js             # All the magic — Three.js scene + hand tracking logic
-│   └── style.css           # UI styles
+│   ├── main.js             # 核心逻辑：Three.js 场景和手部追踪
+│   └── style.css           # 界面样式
 ├── public/
 │   ├── models/
-│   │   └── hand_landmarker.task   # MediaPipe AI hand model
-│   └── mediapipe/wasm/            # WebAssembly files for hand tracking
+│   │   └── hand_landmarker.task   # MediaPipe 手部识别模型
+│   └── mediapipe/wasm/            # 手部追踪所需的 WebAssembly 文件
 └── scripts/
-    └── verify.mjs          # Automated visual verification test
+    └── verify.mjs          # 自动化视觉验证脚本
 ```
 
 ---
 
-## 🎨 Built-in Goodies
+## 内置功能
 
-### 8 Particle Layouts
+### 8 种粒子形态
 
-Galaxy · Nebula · Saturn · DNA · Heart · Lotus · Wave · G3
+Galaxy、Nebula、Saturn、DNA、Heart、Lotus、Wave、G3
 
-### 5 Color Palettes
+### 5 套颜色主题
 
-Aurora · Prism · Ember · Cyber · Mono
+Aurora、Prism、Ember、Cyber、Mono
 
-### UI Controls
+### 界面控制项
 
-Density (6,000–24,000 particles), particle size, glow intensity, chaos level — all adjustable with sliders on the screen.
+你可以直接在页面上通过滑块调整粒子密度、粒子大小、发光强度和混沌程度。粒子密度范围为 6,000 到 24,000。
 
 ---
 
-## 🛠️ Commands
+## 常用命令
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production (output in `dist/`) |
-| `npm run preview` | Preview the production build locally |
-| `npm run verify` | Run automated visual tests |
+| `npm install` | 安装依赖 |
+| `npm run dev` | 启动开发服务器 |
+| `npm run build` | 构建生产版本，输出到 `dist/` |
+| `npm run preview` | 本地预览生产构建 |
+| `npm run verify` | 运行自动化视觉测试 |
 
 ---
 
-## 🔧 Tech Stack
+## 技术栈
 
-- **[Three.js](https://threejs.org/)** — 3D rendering engine
-- **[MediaPipe](https://ai.google.dev/edge/mediapipe)** — Google's on-device hand tracking AI
-- **[Vite](https://vitejs.dev/)** — Fast dev server and build tool
-- **[Playwright](https://playwright.dev/)** — Browser testing
+- **[Three.js](https://threejs.org/)**：3D 渲染引擎
+- **[MediaPipe](https://ai.google.dev/edge/mediapipe)**：Google 的本地端手部追踪 AI
+- **[Vite](https://vitejs.dev/)**：快速开发服务器和构建工具
+- **[Playwright](https://playwright.dev/)**：浏览器自动化测试
 
-No backend, no API keys, no cloud — everything runs directly in your browser.
-
----
-
-## ❓ FAQ
-
-**Q: The camera doesn't work / hand tracking is jumpy.**
-A: Make sure you're in a well-lit room and your hand is clearly visible. Avoid busy backgrounds. Chrome/Edge generally work best.
-
-**Q: Can I use this on my phone?**
-A: Yes! It works on mobile browsers too. Use the Network URL from the dev server output.
-
-**Q: How do I stop the app?**
-A: Press `Ctrl+C` in the terminal where you ran `npm run dev`.
-
-**Q: The 3D particles are laggy.**
-A: Try lowering the "Density" slider. Fewer particles = smoother performance.
+项目没有后端、没有 API Key、没有云服务，所有内容都直接在浏览器中运行。
 
 ---
 
-## 📄 License
+## 常见问题
+
+**问：摄像头不能用，或者手部追踪不稳定怎么办？**  
+答：请确认环境光线充足，手在画面中清晰可见，并尽量避免复杂背景。Chrome 和 Edge 通常效果最好。
+
+**问：可以在手机上使用吗？**  
+答：可以。启动开发服务器后，使用终端里显示的 Network 地址在手机浏览器中打开即可。
+
+**问：如何停止应用？**  
+答：在运行 `npm run dev` 的终端中按 `Ctrl+C`。
+
+**问：3D 粒子运行起来有点卡怎么办？**  
+答：降低页面中的 “Density” 滑块。粒子越少，运行越流畅。
+
+---
+
+## 许可证
 
 MIT
